@@ -1,5 +1,4 @@
 import os
-import json
 from dotenv import load_dotenv
 from google import genai
 
@@ -8,35 +7,21 @@ load_dotenv()
 API_KEY = os.getenv("GEMINI_API_KEY")
 
 if not API_KEY:
-    raise ValueError("GEMINI_API_KEY is missing from .env")
+    raise RuntimeError("GEMINI_API_KEY is missing from .env")
 
-client = genai.Client(
-    api_key=API_KEY,
-    http_options={
-        "api_version": "v1"
-    }
-)
+print("Gemini key loaded:", API_KEY[:8] + "..." if len(API_KEY) > 8 else "INVALID")
+
+client = genai.Client(api_key=API_KEY)
 
 
 def extract_resume_json(resume_text):
 
-    if not resume_text or not resume_text.strip():
-        raise ValueError("Resume text is empty.")
-
     prompt = f"""
-You are an expert resume parser and portfolio content generator.
+Convert the following resume into valid JSON.
 
-Analyze the resume below and convert it into valid JSON.
+Return ONLY JSON. No markdown. No explanation.
 
-IMPORTANT:
-- Return ONLY valid JSON.
-- Do not use Markdown.
-- Do not use ```json.
-- Do not add explanations.
-- Do not invent information.
-- If information is missing, use an empty string or empty array.
-
-Use EXACTLY this structure:
+Use this structure:
 
 {{
     "name": "",
@@ -45,7 +30,6 @@ Use EXACTLY this structure:
     "phone": "",
     "location": "",
     "summary": "",
-    "profile_image": "",
     "skills": [],
     "education": [],
     "experience": [],
@@ -55,43 +39,19 @@ Use EXACTLY this structure:
     "social_links": {{
         "github": "",
         "linkedin": "",
-        "twitter": "",
-        "website": ""
+        "portfolio": "",
+        "twitter": ""
     }}
 }}
 
-RESUME:
+Resume:
 
 {resume_text}
 """
 
-    interaction = client.interactions.create(
-        model="gemini-3.6-flash",
-        input=prompt
+    response = client.models.generate_content(
+        model="gemini-3.7-flash",
+        contents=prompt
     )
 
-    text = interaction.output_text
-
-    if not text:
-        raise ValueError("Gemini returned an empty response.")
-
-    text = text.strip()
-
-    if text.startswith("```json"):
-        text = text[7:]
-    elif text.startswith("```"):
-        text = text[3:]
-
-    if text.endswith("```"):
-        text = text[:-3]
-
-    text = text.strip()
-
-    try:
-        json.loads(text)
-    except json.JSONDecodeError as e:
-        raise ValueError(
-            f"Gemini returned invalid JSON: {str(e)}"
-        )
-
-    return text
+    return response.text
