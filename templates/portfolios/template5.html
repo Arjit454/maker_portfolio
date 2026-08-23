@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ name }} | Portfolio</title>
+<style>
+  :root{
+    --navy:#0f3d63;
+    --navy-dark:#0a2c48;
+    --text:#1b2430;
+    --muted:#5b6472;
+    --border:#e3e7ee;
+    --gold:#c9a24b;
+    --bg:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Georgia','Times New Roman',serif;color:var(--text);background:var(--bg);line-height:1.75;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px;}
+  header{background:var(--navy);color:#fff;padding:0;}
+  .header-inner{max-width:960px;margin:0 auto;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;}
+  .logo{font-weight:700;letter-spacing:1px;font-size:18px;}
+  nav a{color:#cfe0ef;text-decoration:none;margin-left:22px;font-size:13px;font-family:Arial,sans-serif;letter-spacing:.5px;}
+  .profile-card{background:var(--navy);color:#fff;padding:60px 24px 70px;text-align:center;}
+  .avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid var(--gold);margin:0 auto 22px;}
+  .profile-card h1{font-size:2.4rem;margin-bottom:8px;}
+  .profile-card .headline{color:var(--gold);font-family:Arial,sans-serif;letter-spacing:.5px;font-size:1rem;margin-bottom:18px;text-transform:uppercase;}
+  .profile-card .about{max-width:620px;margin:0 auto;color:#dbe6f0;font-family:Arial,sans-serif;font-size:14px;}
+  section{padding:48px 0;border-bottom:1px solid var(--border);}
+  h2.section-title{font-size:1.3rem;color:var(--navy);margin-bottom:26px;text-transform:uppercase;letter-spacing:1px;font-family:Arial,sans-serif;border-bottom:2px solid var(--gold);display:inline-block;padding-bottom:8px;}
+  .skills-grid{display:flex;flex-wrap:wrap;gap:10px;font-family:Arial,sans-serif;}
+  .skill-badge{padding:8px 16px;border:1px solid var(--navy);color:var(--navy);border-radius:2px;font-size:12px;letter-spacing:.5px;}
+  .timeline-item{margin-bottom:26px;padding-left:20px;border-left:3px solid var(--gold);}
+  .timeline-item h3{font-size:1.1rem;color:var(--navy);}
+  .timeline-item .meta{color:var(--muted);font-size:13px;margin-bottom:6px;font-family:Arial,sans-serif;}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .project-card{border:1px solid var(--border);padding:22px;border-radius:2px;}
+  .project-card h3{color:var(--navy);margin-bottom:6px;}
+  .tag{display:inline-block;font-size:11px;font-family:Arial,sans-serif;border:1px solid var(--border);color:var(--muted);padding:3px 10px;margin:3px 4px 0 0;}
+  .project-links a{color:var(--navy);font-family:Arial,sans-serif;text-decoration:none;font-size:12px;margin-right:14px;font-weight:700;}
+  .contact-row{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;font-family:Arial,sans-serif;color:var(--muted);font-size:14px;}
+  .contact-row a{color:var(--navy);text-decoration:none;font-weight:700;}
+  footer{padding:30px 0;text-align:center;color:var(--muted);font-size:12px;font-family:Arial,sans-serif;}
+  @media(max-width:768px){.grid-2,.grid-3{grid-template-columns:1fr;}.profile-card h1{font-size:1.9rem;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="logo">{{ name if name else "PORTFOLIO" }}</div>
+    <nav>
+      {% if has_experience %}<a href="#experience">EXPERIENCE</a>{% endif %}
+      {% if has_projects %}<a href="#projects">PROJECTS</a>{% endif %}
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </div>
+</header>
+
+<div class="profile-card">
+  {% if has_profile_image %}<img class="avatar" src="{{ profile_image }}" alt="{{ name }}">{% endif %}
+  <h1>{{ name if name else "Your Name" }}</h1>
+  {% if headline %}<p class="headline">{{ headline }}</p>{% endif %}
+  {% if has_about %}<p class="about">{{ about }}</p>{% endif %}
+</div>
+
+<div class="wrap">
+  {% if has_skills %}
+  <section id="skills">
+    <h2 class="section-title">Core Competencies</h2>
+    <div class="skills-grid">{% for s in skills %}<span class="skill-badge">{{ s }}</span>{% endfor %}</div>
+  </section>
+  {% endif %}
+
+  {% if has_experience %}
+  <section id="experience">
+    <h2 class="section-title">Professional Experience</h2>
+    {% for e in experience %}
+    <div class="timeline-item">
+      <h3>{{ e.role }} {% if e.company %}— {{ e.company }}{% endif %}</h3>
+      <div class="meta">{{ e.duration }}</div>
+      <p>{{ e.description }}</p>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if has_education %}
+  <section id="education">
+    <h2 class="section-title">Education</h2>
+    {% for ed in education %}
+    <div class="timeline-item">
+      <h3>{{ ed.degree }}</h3>
+      <div class="meta">{{ ed.institution }} {% if ed.year %}— {{ ed.year }}{% endif %}</div>
+      {% if ed.details %}<p>{{ ed.details }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if has_projects %}
+  <section id="projects">
+    <h2 class="section-title">Selected Work</h2>
+    <div class="grid-2">
+      {% for p in projects %}
+      <div class="project-card">
+        <h3>{{ p.name }}</h3>
+        <p>{{ p.description }}</p>
+        <div>{% for t in p.technologies %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+        <div class="project-links" style="margin-top:12px;">
+          {% if p.github %}<a href="{{ p.github }}" target="_blank">GITHUB →</a>{% endif %}
+          {% if p.demo %}<a href="{{ p.demo }}" target="_blank">LIVE DEMO →</a>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if has_certifications %}
+  <section id="certifications">
+    <h2 class="section-title">Certifications</h2>
+    <div class="grid-3">
+      {% for c in certifications %}
+      <div class="project-card"><h3>{{ c.name }}</h3><p class="meta" style="font-family:Arial,sans-serif;color:var(--muted);">{{ c.issuer }} {% if c.year %}· {{ c.year }}{% endif %}</p></div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if has_achievements %}
+  <section id="achievements">
+    <h2 class="section-title">Achievements &amp; Honors</h2>
+    <div class="grid-3">
+      {% for a in achievements %}<div class="project-card"><p>{{ a }}</p></div>{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section id="contact" style="border-bottom:none;text-align:center;">
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-row">
+      {% if email %}<a href="mailto:{{ email }}">{{ email }}</a>{% endif %}
+      {% if has_phone %}<span>{{ phone }}</span>{% endif %}
+      {% if location %}<span>{{ location }}</span>{% endif %}
+      {% if has_social %}
+        {% if social_links.github %}<a href="{{ social_links.github }}" target="_blank">GitHub</a>{% endif %}
+        {% if social_links.linkedin %}<a href="{{ social_links.linkedin }}" target="_blank">LinkedIn</a>{% endif %}
+        {% if social_links.twitter %}<a href="{{ social_links.twitter }}" target="_blank">Twitter</a>{% endif %}
+        {% if social_links.portfolio %}<a href="{{ social_links.portfolio }}" target="_blank">Website</a>{% endif %}
+      {% endif %}
+    </div>
+  </section>
+
+  <footer>&copy; {{ name }} · Built with AI Portfolio Maker</footer>
+</div>
+</body>
+</html>

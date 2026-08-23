@@ -1,0 +1,63 @@
+Arjit Agarwal
+AI/ML Student & Software Developer
+Email: arjit.agarwal@example.com
+Phone: +91 98765 43210
+Location: Bengaluru, India
+GitHub: https://github.com/arjitagarwal
+LinkedIn: https://linkedin.com/in/arjitagarwal
+Portfolio: https://arjitagarwal.dev
+
+ABOUT
+Final-year Computer Science student passionate about building intelligent, user-friendly
+applications using machine learning and modern web technologies. Enjoys turning research
+ideas into working products and collaborating in fast-moving teams.
+
+SKILLS
+Python, Machine Learning, TensorFlow, PyTorch, Pandas, NumPy, SQL, Flask, JavaScript,
+React, Git, Docker, REST APIs
+
+EDUCATION
+B.Tech in Computer Science, Vellore Institute of Technology, 2022 - 2026
+Relevant coursework: Machine Learning, Data Structures, Deep Learning, Databases
+
+EXPERIENCE
+Machine Learning Intern, Nimbus AI Labs, May 2025 - Aug 2025
+Built and deployed a customer churn prediction model that improved retention campaign
+targeting by 18%. Worked with a small team to ship the model behind a Flask API.
+
+Teaching Assistant, VIT Computer Science Department, Jan 2025 - Apr 2025
+Assisted 60+ students with Python and data structures coursework, held weekly doubt-clearing
+sessions, and graded assignments.
+
+PROJECTS
+AI Resume Portfolio Generator
+An application that converts resume text into a structured JSON profile using the Gemini API
+and automatically generates a polished portfolio website.
+Technologies: Python, Flask, Gemini API, JavaScript
+GitHub: https://github.com/arjitagarwal/ai-portfolio-generator
+Demo: https://ai-portfolio-demo.example.com
+
+Crop Disease Detector
+A CNN-based image classifier that identifies plant diseases from leaf photos with 92% accuracy,
+built to help small farmers get quick diagnoses from their phones.
+Technologies: Python, TensorFlow, OpenCV, Streamlit
+GitHub: https://github.com/arjitagarwal/crop-disease-detector
+
+Campus Event Finder
+A React + Flask web app that aggregates campus events into a single searchable calendar.
+Technologies: React, Flask, PostgreSQL
+GitHub: https://github.com/arjitagarwal/campus-events
+
+CERTIFICATIONS
+Deep Learning Specialization, DeepLearning.AI, 2025
+Google Cloud Associate Engineer, Google, 2024
+
+ACHIEVEMENTS
+Winner, Smart India Hackathon 2025 (AI/ML Track)
+Published a paper on lightweight CNNs for edge devices at a student research symposium
+
+LANGUAGES
+English, Hindi
+
+INTERESTS
+Open-source contribution, chess, hiking

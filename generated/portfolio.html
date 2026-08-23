@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AARAV SHARMA | Portfolio</title>
+<style>
+  :root{
+    --text:#0f2027;
+    --muted:#4b6072;
+    --green:#22c55e;
+    --blue:#38bdf8;
+    --glass:rgba(255,255,255,.55);
+    --border:rgba(255,255,255,.6);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI',Roboto,Arial,sans-serif;
+    color:var(--text);
+    background:linear-gradient(135deg,#d9f2e6 0%,#dceefc 50%,#eaf7ff 100%);
+    line-height:1.7;
+    min-height:100vh;
+  }
+  .wrap{max-width:1050px;margin:0 auto;padding:0 24px;}
+  header{padding:26px 0;display:flex;justify-content:space-between;align-items:center;}
+  .logo{font-weight:800;font-size:19px;color:var(--text);}
+  nav{background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(10px);border-radius:30px;padding:8px 6px;}
+  nav a{color:var(--text);text-decoration:none;margin:0 12px;font-size:13px;font-weight:600;}
+  .hero{padding:60px 0 50px;text-align:center;}
+  .avatar{width:110px;height:110px;border-radius:28px;object-fit:cover;margin:0 auto 22px;box-shadow:0 20px 40px -14px rgba(15,32,39,.3);border:3px solid #fff;}
+  .hero h1{font-size:2.6rem;font-weight:800;margin-bottom:10px;}
+  .hero h1 span{color:var(--green);}
+  .hero .headline{color:var(--muted);font-weight:600;margin-bottom:16px;font-size:1.1rem;}
+  .hero .about{max-width:600px;margin:0 auto 26px;color:var(--muted);}
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .btn{padding:13px 28px;border-radius:40px;font-weight:700;text-decoration:none;font-size:14px;}
+  .btn-primary{background:var(--text);color:#fff;box-shadow:0 12px 26px -8px rgba(15,32,39,.5);}
+  .btn-outline{background:var(--glass);border:1px solid var(--border);color:var(--text);backdrop-filter:blur(10px);}
+  section{padding:44px 0;}
+  h2.section-title{font-size:1.6rem;font-weight:800;margin-bottom:26px;text-align:center;}
+  .skills-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+  .skill-badge{padding:10px 20px;border-radius:20px;background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(10px);font-size:13px;font-weight:600;}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .glass-card{background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(14px);border-radius:22px;padding:24px;box-shadow:0 14px 34px -16px rgba(15,32,39,.25);transition:transform .25s ease;}
+  .glass-card:hover{transform:translateY(-6px);}
+  .glass-card h3{margin-bottom:6px;}
+  .glass-card .meta{color:var(--muted);font-size:13px;margin-bottom:8px;}
+  .tag{display:inline-block;font-size:11px;background:rgba(255,255,255,.7);padding:4px 12px;border-radius:14px;margin:3px 4px 0 0;font-weight:600;color:var(--text);}
+  .project-links a{color:var(--text);text-decoration:none;font-size:13px;margin-right:14px;font-weight:700;}
+  .contact-row{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:14px;}
+  .contact-row a{color:var(--text);text-decoration:none;font-weight:700;}
+  footer{padding:36px 0;text-align:center;color:var(--muted);font-size:13px;}
+  @media(max-width:768px){.grid-2,.grid-3{grid-template-columns:1fr;}.hero h1{font-size:2rem;}nav{display:none;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">AARAV SHARMA</div>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    
+    <h1>Hello, I'm <span>AARAV SHARMA</span></h1>
+    
+    
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#projects">View Projects</a>
+      <a class="btn btn-outline" href="#contact">Get In Touch</a>
+    </div>
+  </section>
+
+  
+  <section id="skills">
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid"><span class="skill-badge">Python</span><span class="skill-badge">SQL</span><span class="skill-badge">Java</span><span class="skill-badge">Pandas</span><span class="skill-badge">NumPy</span><span class="skill-badge">Scikit-Learn</span><span class="skill-badge">Power BI</span><span class="skill-badge">Tableau</span><span class="skill-badge">Excel</span><span class="skill-badge">Machine Learning</span><span class="skill-badge">Data Visualization</span><span class="skill-badge">Git</span><span class="skill-badge">GitHub</span><span class="skill-badge">Streamlit</span></div>
+  </section>
+  
+
+  
+  <section id="experience">
+    <h2 class="section-title">Experience</h2>
+    <div class="grid-2">
+      
+      <div class="glass-card">
+        <h3>Data Analyst Intern · TechNova Solutions</h3>
+        <div class="meta">Jan 2025 - Jun 2025</div>
+        <p></p>
+      </div>
+      
+    </div>
+  </section>
+  
+
+  
+  <section id="education">
+    <h2 class="section-title">Education</h2>
+    <div class="grid-2">
+      
+      <div class="glass-card">
+        <h3>B.Tech in Computer Science</h3>
+        <div class="meta">National Institute of Technology, India </div>
+        
+      </div>
+      
+    </div>
+  </section>
+  
+
+  
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="grid-2">
+      
+      <div class="glass-card">
+        <h3>AI Resume Parser</h3>
+        <p>Developed an NLP-based application that extracts candidate details from resumes and stores structured information.</p>
+        <div></div>
+        <div class="project-links" style="margin-top:12px;">
+          
+          
+        </div>
+      </div>
+      
+      <div class="glass-card">
+        <h3>Customer Churn Prediction</h3>
+        <p>Built a machine learning model to predict customer churn with 87% accuracy.</p>
+        <div></div>
+        <div class="project-links" style="margin-top:12px;">
+          
+          
+        </div>
+      </div>
+      
+      <div class="glass-card">
+        <h3>Sales Analytics Dashboard</h3>
+        <p>Designed an interactive Power BI dashboard to track revenue and customer trends.</p>
+        <div></div>
+        <div class="project-links" style="margin-top:12px;">
+          
+          
+        </div>
+      </div>
+      
+    </div>
+  </section>
+  
+
+  
+  <section id="certifications">
+    <h2 class="section-title">Certifications</h2>
+    <div class="grid-3">
+      
+      <div class="glass-card"><h3></h3><p class="meta"> </p></div>
+      
+      <div class="glass-card"><h3></h3><p class="meta"> </p></div>
+      
+      <div class="glass-card"><h3></h3><p class="meta"> </p></div>
+      
+    </div>
+  </section>
+  
+
+  
+  <section id="achievements">
+    <h2 class="section-title">Achievements</h2>
+    <div class="grid-3">
+      <div class="glass-card"><p>🌿 Winner - University Data Hackathon 2024</p></div><div class="glass-card"><p>🌿 Top 5% performer in National Coding Challenge</p></div>
+    </div>
+  </section>
+  
+
+  <section id="contact">
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-row">
+      <a href="mailto:aarav.sharma@email.com">aarav.sharma@email.com</a>
+      <span>+91 98765 43210</span>
+      
+      
+        
+        <a href="https://linkedin.com/in/aaravsharma" target="_blank">LinkedIn</a>
+        
+        
+      
+    </div>
+  </section>
+
+  <footer>Built with AI Portfolio Maker · AARAV SHARMA</footer>
+</div>
+</body>
+</html>
